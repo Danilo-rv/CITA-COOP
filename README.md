@@ -87,3 +87,7 @@ node docs/video/gravar_video.cjs              # grava o vídeo (requer ffmpeg)
 - A localização é pela sede do município.
 - Os registros feitos pelo usuário ficam no navegador; não há login nem banco central.
 - Sala de Situação e Formação usam conteúdo ilustrativo ou planejado, indicado na tela.
+
+## Framework de Indicadores de Inovação para PMEs
+
+Plataforma web de autodiagnóstico de gestão da inovação (30 indicadores, 6 dimensões), que implementa o framework da dissertação de Eduardo Faustino dos Santos Lima (PPGA/IF Goiano, Campus Rio Verde, 2026). Veja [framework-inovacao/README.md](framework-inovacao/README.md).
