@@ -127,6 +127,16 @@ export default function Sobre() {
       </section>
 
       <section className="bloco-conteudo">
+        <h2>Manual</h2>
+        <p>
+          Um guia passo a passo, com imagens, explica cada tela da plataforma.{' '}
+          <a href="./Manual_Diagnostico_Inovacao_PME.pdf" target="_blank" rel="noopener">
+            Manual de utilização (PDF)
+          </a>
+        </p>
+      </section>
+
+      <section className="bloco-conteudo">
         <h2>Versão</h2>
         <p>Versão do framework: {VERSAO_FRAMEWORK}.</p>
       </section>

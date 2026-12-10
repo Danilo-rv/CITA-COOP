@@ -90,6 +90,19 @@ A importação valida o tipo, a versão do formato e do framework, os identifica
 
 Faixas: até 2,00 Estágio inicial; até 3,00 Em desenvolvimento; até 4,00 Consolidado; acima disso, Referência.
 
+## Manual de utilização
+
+O manual (PDF, com imagens) está em `docs/manual/Manual_Diagnostico_Inovacao_PME.pdf`; uma cópia em `public/` é servida pela plataforma (links no rodapé e na página Sobre). Para regenerar:
+
+```bash
+npm run build
+npx vite preview --port 4174 --host &      # deixe rodando
+node docs/manual/capturas.cjs               # gera as imagens em docs/manual/img/
+node docs/manual/montar_manual.mjs          # monta manual.html a partir de manual.fonte.html e framework.js
+node docs/manual/gerar_pdf.cjs              # gera o PDF
+cp docs/manual/Manual_Diagnostico_Inovacao_PME.pdf public/
+```
+
 ## Créditos
 
 Instrumento e textos: Eduardo Faustino dos Santos Lima (autor), orientação da Prof.ª Dr.ª Haihani Silva Passos, Programa de Pós-Graduação Profissional em Administração, Instituto Federal Goiano, Campus Rio Verde, 2026. Os dados de créditos estão em `src/dados/framework.js` (`CREDITOS`).

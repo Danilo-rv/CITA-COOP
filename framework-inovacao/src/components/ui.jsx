@@ -64,7 +64,10 @@ export function Layout({ children }) {
       <footer className="rodape">
         <p>
           Instrumento de {CREDITOS.autor} (PPGA/IF Goiano, Campus Rio Verde, {CREDITOS.ano}). Os dados ficam apenas
-          neste aparelho.
+          neste aparelho.{' '}
+          <a href="./Manual_Diagnostico_Inovacao_PME.pdf" target="_blank" rel="noopener">
+            Manual de utilização (PDF)
+          </a>
         </p>
       </footer>
     </div>
