@@ -5,25 +5,19 @@ import { DIMENSOES } from '../dados/framework.js'
 import { Aviso, Botao, Cartao } from '../components/ui.jsx'
 import Radar from '../components/Radar.jsx'
 import { classificar, formatarNota, pontuacaoGeral, progresso, resumo } from '../lib/calculo.js'
-import { listar, novoDiagnostico, useDiagnosticos } from '../lib/armazenamento.js'
+import { novoDiagnostico, salvar, useDiagnosticos } from '../lib/armazenamento.js'
 import { baixarArquivo, exportarJSON, importarJSON, paraCSV } from '../lib/exportacao.js'
 import { diferenca } from '../lib/agregacao.js'
 import './painel.css'
 
-// Grava o importado preservando atualizadoEm (salvar() o sobrescreveria com "agora", o que
-// bagunçaria datas e a ordem da comparação). Mesma chave/evento de armazenamento.js.
+// Grava o importado preservando atualizadoEm, para manter as datas e a ordem da comparação.
 function guardarImportado(diag) {
-  const lista = listar()
-  const pos = lista.findIndex((d) => d.id === diag.id)
-  if (pos >= 0) lista[pos] = diag
-  else lista.push(diag)
   try {
-    window.localStorage.setItem('inovapme:diagnosticos', JSON.stringify(lista))
+    salvar(diag, { preservarData: true })
+    return true
   } catch {
     return false
   }
-  window.dispatchEvent(new Event('inovapme:mudou'))
-  return true
 }
 
 export function formatarData(iso) {

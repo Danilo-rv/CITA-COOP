@@ -175,7 +175,9 @@ a:hover { color: var(--destaque-escuro); }
 .aviso-titulo { display: block; margin-bottom: 0.2rem; }
 
 /* Radar */
-.radar { margin: 0 auto; max-width: 560px; }
+.radar { margin: 0 auto; max-width: 560px; position: relative; }
+/* .sr-only é absoluto: o ancestral posicionado evita rolagem horizontal no celular */
+.tabela-rolagem { position: relative; }
 .radar-svg { width: 100%; height: auto; display: block; }
 .radar-legenda { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.2rem; padding: 0; margin: 0.5rem 0 0; }
 .radar-cor { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 0.4rem; vertical-align: -2px; }

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Botao, Cartao, CORES_DIMENSAO } from '../components/ui.jsx'
 import { DIMENSOES, ESCALA, FAIXAS, TOTAL_INDICADORES } from '../dados/framework.js'
 import { useDiagnosticos } from '../lib/armazenamento.js'
@@ -10,7 +10,12 @@ function maiuscula(texto) {
 }
 
 export default function Inicio() {
-  const { diagnosticos, atualId } = useDiagnosticos()
+  const { diagnosticos, atualId, criar } = useDiagnosticos()
+  const navigate = useNavigate()
+  const novo = () => {
+    criar()
+    navigate('/diagnostico')
+  }
   const atual = diagnosticos.find((d) => d.id === atualId) || null
   const prog = atual ? progresso(atual.respostas) : null
   const emAndamento = Boolean(prog && prog.respondidos > 0 && !prog.completo)
@@ -25,18 +30,18 @@ export default function Inicio() {
       </p>
 
       <div className="acoes">
-        {emAndamento ? (
+        {emAndamento && (
           <Botao para="/diagnostico">
             Continuar diagnóstico ({prog.respondidos} de {TOTAL_INDICADORES})
           </Botao>
-        ) : (
-          <Botao para="/diagnostico">Começar diagnóstico</Botao>
         )}
+        {concluido && <Botao para="/resultado">Ver resultado</Botao>}
         {concluido && (
-          <Botao para="/resultado" variacao="secundario">
-            Ver resultado
+          <Botao variacao="secundario" onClick={novo}>
+            Fazer novo diagnóstico
           </Botao>
         )}
+        {!emAndamento && !concluido && <Botao para="/diagnostico">Começar diagnóstico</Botao>}
       </div>
 
       <section className="bloco-conteudo">

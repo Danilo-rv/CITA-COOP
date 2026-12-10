@@ -1,12 +1,13 @@
 // Radar SVG próprio (escala 0–5, 6 eixos), acessível.
+import { useId } from 'react'
 import { DIMENSOES } from '../dados/framework.js'
 import { formatarNota } from '../lib/calculo.js'
 
 const LARGURA = 560
-const ALTURA = 480
+const ALTURA = 440
 const CX = LARGURA / 2
 const CY = ALTURA / 2
-const RAIO = 150 // margem lateral grande para os rótulos não serem cortados
+const RAIO = 175 // margem lateral suficiente para os rótulos de duas linhas
 const MAX = 5
 
 const CORES_PADRAO = ['#0f5c6e', '#b45309', '#6d28d9', '#047857']
@@ -41,6 +42,7 @@ function quebrar(texto) {
  * Valores null são desenhados como 0.
  */
 export default function Radar({ series = [], titulo = 'Radar das seis dimensões (escala de 0 a 5)' }) {
+  const idTitulo = useId()
   const descricao =
     titulo +
     '. ' +
@@ -53,8 +55,8 @@ export default function Radar({ series = [], titulo = 'Radar das seis dimensões
 
   return (
     <figure className="radar">
-      <svg viewBox={`0 0 ${LARGURA} ${ALTURA}`} role="img" aria-labelledby="radar-titulo" className="radar-svg">
-        <title id="radar-titulo">{descricao}</title>
+      <svg viewBox={`0 0 ${LARGURA} ${ALTURA}`} role="img" aria-labelledby={idTitulo} className="radar-svg">
+        <title id={idTitulo}>{descricao}</title>
 
         {/* anéis 1..5 */}
         {[1, 2, 3, 4, 5].map((nivel) => {

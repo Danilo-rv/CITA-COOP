@@ -59,8 +59,8 @@ export function obter(id) {
 }
 
 /** Cria ou atualiza (por id); atualiza `atualizadoEm`. Devolve o diagnóstico gravado. */
-export function salvar(diag) {
-  const gravado = { ...diag, atualizadoEm: new Date().toISOString() }
+export function salvar(diag, { preservarData = false } = {}) {
+  const gravado = preservarData && diag.atualizadoEm ? { ...diag } : { ...diag, atualizadoEm: new Date().toISOString() }
   const lista = listar()
   const pos = lista.findIndex((d) => d.id === gravado.id)
   if (pos >= 0) lista[pos] = gravado

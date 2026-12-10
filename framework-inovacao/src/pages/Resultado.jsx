@@ -273,7 +273,7 @@ export default function Resultado() {
       </div>
 
       <Cartao titulo="Ordem sugerida para agir">
-        <p>Comece pela dimensão com a menor média. Em caso de empate, siga a ordem do instrumento.</p>
+        <p>Comece pela dimensão com a menor média. Em caso de empate, Estratégia e Cultura vêm primeiro, porque sustentam as demais.</p>
         <ol className="prioridades">
           {res.prioridades.map((id) => (
             <li key={id}>
