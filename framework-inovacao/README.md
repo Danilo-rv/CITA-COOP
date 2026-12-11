@@ -29,6 +29,10 @@ No celular:
 
 <img src="docs/capturas/resultado-celular.png" alt="Tela de resultado no celular" width="320">
 
+## Versão publicada
+
+Publicada em https://diagnostico-inovacao-pme.lovable.app (projeto no Lovable, recriado a partir deste código: os arquivos de cálculo, dados e telas são cópias idênticas; o roteamento usa TanStack Router, com endereços como `/resultado` em vez de `/#/resultado`, e os endereços antigos com `#/` são redirecionados). Alterações feitas aqui precisam ser levadas também ao projeto do Lovable.
+
 ## Como executar
 
 Requer Node 20 ou superior.
