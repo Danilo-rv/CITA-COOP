@@ -1,0 +1,77 @@
+/* Estilos do Histórico e do Painel do consultor. */
+.sub { color: var(--texto-suave); }
+.campo-arquivo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.campo-arquivo input[type='file'] { flex: 1 1 260px; padding: 0.55rem; }
+.filtros { display: flex; flex-wrap: wrap; gap: 0.8rem 1rem; align-items: flex-end; }
+.filtros .campo { display: flex; flex-direction: column; gap: 0.25rem; flex: 1 1 200px; }
+.filtros select { width: 100%; }
+
+.msgs { list-style: none; padding: 0; margin: 0.8rem 0 0; display: grid; gap: 0.4rem; }
+.msgs li { padding: 0.5rem 0.8rem; border-radius: var(--raio); border-left: 5px solid; background: var(--branco); overflow-wrap: anywhere; }
+.msgs .ok { border-color: #2d6a1f; background: #eaf5e6; }
+.msgs .erro { border-color: var(--perigo); background: #fdecea; }
+
+/* Histórico */
+.lista-hist { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.8rem; }
+.item-hist {
+  background: var(--branco); border: 1px solid var(--borda); border-left: 5px solid var(--destaque);
+  border-radius: var(--raio); padding: 0.8rem 1rem;
+  display: grid; gap: 0.6rem; grid-template-columns: auto 1fr; align-items: start;
+}
+.item-hist.selecionado { background: var(--destaque-claro); }
+.item-hist .escolha { display: flex; align-items: center; min-height: var(--toque); }
+.item-hist .escolha input { width: 24px; height: 24px; min-height: 0; padding: 0; }
+.item-hist h3 { margin: 0; font-size: 1.1rem; overflow-wrap: anywhere; }
+.hist-meta { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; color: var(--texto-suave); font-size: 0.95rem; margin: 0.2rem 0 0.5rem; }
+.hist-meta strong { color: var(--texto); }
+.hist-acoes { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.hist-acoes .botao { width: auto; padding: 0.4rem 0.9rem; }
+.rotulo-escolha { font-weight: 400; font-size: 0.9rem; color: var(--texto-suave); }
+
+.delta { font-weight: 700; white-space: nowrap; }
+.delta-sobe { color: #2d6a1f; }
+.delta-desce { color: var(--perigo); }
+.delta-igual { color: var(--texto-suave); }
+
+/* Painel */
+.kpis { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: 1rem; }
+.kpis .cartao { margin-bottom: 0; }
+.kpi-valor { font-size: 2.2rem; font-weight: 700; line-height: 1.1; color: var(--destaque-escuro); }
+.kpi-nota { color: var(--texto-suave); font-size: 0.92rem; margin: 0.2rem 0 0; }
+
+.barras { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.7rem; }
+.barra-linha { display: grid; grid-template-columns: 9.5rem 1fr 7rem; gap: 0.6rem; align-items: center; }
+.barra-trilho { background: #dde5e8; border-radius: 999px; height: 22px; overflow: hidden; }
+.barra-preench { height: 100%; border-radius: 999px; min-width: 0; }
+.barra-valor { text-align: right; font-variant-numeric: tabular-nums; }
+.est-inicial { background: #b3261e; }
+.est-desenvolvimento { background: #b9770e; }
+.est-consolidado { background: #2d6a1f; }
+.est-referencia { background: #0f5c6e; }
+
+.duas-colunas { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+
+th button.ordenar {
+  all: unset; box-sizing: border-box; cursor: pointer; min-height: var(--toque); min-width: var(--toque);
+  display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 700; padding: 0 0.1rem;
+}
+th button.ordenar:focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+.tabela-painel { min-width: 700px; font-size: 0.92rem; }
+.tabela-painel th, .tabela-painel td { padding: 0.4rem 0.5rem; }
+.tabela-painel td.num, .tabela-painel th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.tabela-rolagem { max-width: 100%; }
+
+.frageis { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+.fragil { display: grid; grid-template-columns: 4.2rem 1fr; gap: 0.2rem 0.8rem; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid var(--borda); }
+.fragil-media { font-weight: 700; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.fragil-id { font-size: 0.85rem; font-weight: 700; }
+
+@media (max-width: 720px) {
+  .barra-linha { grid-template-columns: 1fr; gap: 0.2rem; }
+  .barra-valor { text-align: left; }
+  .item-hist { grid-template-columns: 1fr; }
+  .hist-acoes .botao { flex: 1 1 140px; }
+  .campo-arquivo .botao { width: 100%; }
+}
+.radar-caixa { position: relative; overflow: hidden; }
+.tabela-rolagem { position: relative; }
